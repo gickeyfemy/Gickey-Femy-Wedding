@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Femy &amp; Gickey – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#6B7B3A;--olive-d:#556230;--ivory:#FBF7EC;--ivory-d:#F1EAD6;--burg:#6D1A2B;--ink:#3b2a2e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+.script{font-family:'Great Vibes',cursive;color:var(--burg)}
+.sans{font-family:'Montserrat',sans-serif}
+
+/* ---------- FADED COUPLE BACKGROUND (page 2) ---------- */
+#bg{position:fixed;inset:0;z-index:0;background:var(--ivory-d) center/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity 3.5s ease}
+#bg.show{opacity:.4;animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1.18)}}
+
+/* ---------- PAGE 1 : ENVELOPE ---------- */
+#p1{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,var(--ivory),var(--ivory-d));display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity 1s,visibility 1s;padding:20px}
+#p1.hide{opacity:0;visibility:hidden}
+#p1 h2{font-size:1.1rem;letter-spacing:.35em;text-transform:uppercase;color:var(--olive);margin-bottom:26px;font-weight:600;text-align:center}
+.env{position:relative;width:min(88vw,420px);aspect-ratio:3/2;cursor:pointer;filter:drop-shadow(0 18px 30px rgba(109,26,43,.3))}
+.env .back{position:absolute;inset:0;background:var(--burg);border-radius:6px}
+.card{position:absolute;left:6%;right:6%;top:8%;bottom:8%;background:var(--ivory);border:2px solid var(--olive);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform 1s .5s;z-index:2}
+.card .script{font-size:2rem}
+.front{position:absolute;inset:0;z-index:3;border-radius:6px;background:
+ linear-gradient(to top right,transparent 49.5%,#7d2236 50%) left/50% 100% no-repeat,
+ linear-gradient(to top left,transparent 49.5%,#7d2236 50%) right/50% 100% no-repeat}
+.front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:#5c1424;clip-path:polygon(0 100%,50% 25%,100% 100%)}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:#85263a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index 0s .4s;z-index:4}
+.seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--olive);color:var(--ivory);display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:1.5rem;z-index:5;box-shadow:0 3px 8px rgba(0,0,0,.35);border:2px solid var(--ivory-d);transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .card{transform:translateY(-55%)}
+.env.open .seal{opacity:0}
+.names{font-size:clamp(2.6rem,10vw,4rem);margin-top:34px;text-align:center;line-height:1.1}
+.tap{margin-top:16px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--olive-d);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* ---------- PAGE 2 ---------- */
+#p2{display:none;position:relative;z-index:1}
+#p2.show{display:block;animation:fade 1.4s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+section{min-height:100vh;padding:80px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+section:nth-child(even){background:rgba(241,234,214,.6)}
+section.hero{background:none}
+.hero .names{font-size:clamp(3.2rem,13vw,6rem);margin:10px 0}
+.eyebrow{font-family:'Montserrat',sans-serif;font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--olive-d)}
+.verse{max-width:520px;font-style:italic;font-size:1.3rem;margin-top:18px}
+.divider{width:90px;height:2px;background:var(--olive);margin:18px auto;position:relative}
+.divider::after{content:"❦";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);color:var(--olive);padding:0 8px;background:var(--ivory);font-size:1rem}
+section:nth-child(even) .divider::after{background:var(--ivory-d)}
+h3{font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,9vw,3.6rem);color:var(--burg);font-weight:400}
+.box{background:var(--ivory);border:1px solid var(--olive);outline:1px solid var(--olive);outline-offset:6px;border-radius:4px;padding:34px 26px;max-width:620px;width:100%;margin-top:18px;box-shadow:0 12px 30px rgba(109,26,43,.1)}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+@media(max-width:520px){.fam{grid-template-columns:1fr}}
+.fam b{display:block;font-family:'Great Vibes',cursive;font-size:2.1rem;color:var(--burg);font-weight:400}
+.fam small{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive-d);font-family:'Montserrat',sans-serif}
+.fam p{font-size:1.15rem;margin-top:4px}
+.when{font-size:1.45rem;color:var(--burg);font-weight:600;margin:6px 0}
+.place{font-size:1.2rem;margin-top:10px}
+.place em{color:var(--olive-d);font-style:normal;font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;display:block;margin-bottom:2px}
+.btn{display:inline-block;margin:10px 5px 0;padding:10px 22px;background:var(--olive);color:var(--ivory);text-decoration:none;font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;border-radius:30px;transition:.3s}
+.btn:hover{background:var(--burg);transform:translateY(-2px)}
+.cd{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.cd div{background:var(--olive);color:var(--ivory);min-width:68px;padding:12px 6px;border-radius:6px}
+.cd span{display:block;font-size:1.9rem;font-weight:600;line-height:1}
+.cd small{font-family:'Montserrat',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px;max-width:900px;width:100%;margin-top:26px}
+.frame{background:#fff;padding:12px 12px 36px;border:1px solid var(--olive);box-shadow:0 10px 24px rgba(0,0,0,.15);aspect-ratio:3/4;transition:.4s}
+.frame .ph{width:100%;height:100%;border:2px dashed var(--olive);display:flex;align-items:center;justify-content:center;color:var(--olive-d);font-family:'Montserrat',sans-serif;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;background:var(--ivory) center/cover}
+.frame.has .ph{border:none;color:transparent}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1.1s,transform 1.1s}
+.rv.in{opacity:1;transform:none}
+.rv.l{transform:translateX(-60px)}.rv.r{transform:translateX(60px)}
+.rv.l.in,.rv.r.in{transform:none}
+.frame.in:nth-child(odd){transform:rotate(-2deg)}
+.frame.in:nth-child(even){transform:rotate(2deg)}
+.frame.in:hover{transform:rotate(0) scale(1.04)}
+
+/* leaves */
+.leaf{position:fixed;top:-30px;z-index:55;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot))}}
+#music{position:fixed;right:14px;bottom:14px;z-index:60;width:44px;height:44px;border-radius:50%;border:none;background:var(--olive);color:var(--ivory);font-size:1.1rem;cursor:pointer;display:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+footer{padding:40px 20px;text-align:center;background:var(--burg);color:var(--ivory)}
+footer .script{color:var(--ivory);font-size:2.4rem}
+</style>
+</head>
+<body>
+
+<!-- faded couple photo behind page 2 -->
+<div id="bg"></div>
+
+<!-- ===== PAGE 1 : ENVELOPE ===== -->
+<div id="p1">
+  <h2>You are invited</h2>
+  <div class="env" id="env" role="button" aria-label="Tap to open the envelope">
+    <div class="back"></div>
+    <div class="card"><span class="script">Femy &amp; Gickey</span></div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal">F&amp;G</div>
+  </div>
+  <div class="names script">Femy &amp; Gickey</div>
+  <div class="tap sans">Tap to open</div>
+</div>
+
+<!-- ===== PAGE 2 : DETAILS ===== -->
+<main id="p2">
+  <button id="music" title="Music on/off">♪</button>
+
+  <section class="hero">
+    <p class="eyebrow rv">Together with our families</p>
+    <h1 class="names script rv">Femy &amp; Gickey</h1>
+    <div class="divider rv"></div>
+    <p class="verse rv">“Two souls, one heart — joyfully invite you to bless our journey.”</p>
+    <p class="eyebrow rv" style="margin-top:34px">Scroll down ↓</p>
+  </section>
+
+  <!-- WEDDING -->
+  <section>
+    <h3 class="rv">The Wedding</h3>
+    <div class="divider rv"></div>
+    <div class="box rv r">
+      <div class="fam">
+        <div><b>Femy Joseph</b><p>D/o A. Joseph<br>&amp; Lincy Joseph</p></div>
+        <div><b>Gickey George</b><p>S/o M.J. George<br>&amp; Beena Sebastian</p></div>
+      </div>
+      <div class="when">Wednesday, 30 December 2026 · 11:00 AM</div>
+      <div class="place"><em>Holy Matrimony</em>Assumption Syro-Malabar Church, Kurumpanadom
+        <br><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Assumption+Syro+Malabar+Church+Kurumpanadom">View Map</a></div>
+      <div class="place"><em>Reception to follow</em>Assumption Church Parish Hall
+        <br><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Assumption+Church+Parish+Hall+Kurumpanadom">View Map</a></div>
+      <div class="cd" data-t="2026-12-30T11:00:00+05:30"></div>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section>
+    <h3 class="rv">Our Memories</h3>
+    <div class="divider rv"></div>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <footer>
+    <div class="script">Femy &amp; Gickey</div>
+    <p class="sans" style="font-size:.75rem;letter-spacing:.25em;margin-top:8px">WE CAN'T WAIT TO CELEBRATE WITH YOU</p>
+  </footer>
+</main>
+
+<script>
+/* ======== EDIT HERE ======== */
+// Your photos: put image files in an "images" folder and list them here.
+// Add or remove lines freely – one frame is created per entry.
+const PHOTOS = [
+  "images/asdc.jpeg","images/hs.jpeg","images/ijdk.jpeg",
+  "images/kdjfnkv.jpeg","images/kjlidkl.jpeg","images/knkjd.jpeg"
+];
+// Faded couple photo behind page 2. Upload your photo into the images folder
+// and put its exact name here. Until that file exists, a temporary picture shows.
+const BG_PHOTO = "images/couple.jpg";
+// Background music: audio/song.mp3 (change the name if yours is different).
+// Leave "" to use the built-in soft placeholder tune.
+const MUSIC_SRC = "audio/song.mp3";
+/* =========================== */
+
+// faded background photo (falls back to a temporary picture)
+const bgEl=document.getElementById('bg');
+const TEMP_BG='data:image/svg+xml;utf8,'+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#9aa86a'/><stop offset='1' stop-color='#6D1A2B'/></linearGradient></defs><rect width='800' height='1000' fill='url(#g)'/><circle cx='320' cy='430' r='70' fill='#FBF7EC'/><path d='M200 760q0-220 120-220t120 220z' fill='#FBF7EC'/><circle cx='490' cy='410' r='72' fill='#F1EAD6'/><path d='M360 760q0-230 130-230t130 230z' fill='#F1EAD6'/></svg>");
+function setBg(u){bgEl.style.backgroundImage='url("'+u+'")'}
+const bgTest=new Image();
+bgTest.onload=()=>setBg(BG_PHOTO);
+bgTest.onerror=()=>setBg(TEMP_BG);
+bgTest.src=BG_PHOTO;
+
+// gallery frames
+const gal=document.getElementById('gal');
+PHOTOS.forEach((src,i)=>{
+  const f=document.createElement('div');f.className='frame rv '+(i%2?'r':'l');
+  f.innerHTML='<div class="ph">Photo '+(i+1)+'</div>';
+  const im=new Image();
+  im.onload=()=>{f.classList.add('has');f.firstChild.style.backgroundImage='url("'+src+'")'};
+  im.src=src;gal.appendChild(f);
+});
+
+// countdowns
+const cds=document.querySelectorAll('.cd');
+function tick(){cds.forEach(c=>{
+  let d=new Date(c.dataset.t)-Date.now();
+  if(d<0){c.innerHTML='<p class="script" style="font-size:2rem">The day is here! 🎉</p>';return}
+  const v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+  c.innerHTML=['Days','Hours','Mins','Secs'].map((l,i)=>'<div><span>'+v[i]+'</span><small>'+l+'</small></div>').join('');
+})}
+tick();setInterval(tick,1000);
+
+// scroll transitions
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+function observe(){document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
+
+// falling olive leaves
+function leaf(){
+  const l=document.createElement('div');l.className='leaf';
+  const s=8+Math.random()*8,c=['#6B7B3A','#556230','#7f9142'][Math.floor(Math.random()*3)];
+  l.innerHTML='<svg width="'+s+'" height="'+s*1.6+'" viewBox="0 0 20 32"><path d="M10 0C20 10 20 24 10 32 0 24 0 10 10 0Z" fill="'+c+'"/><path d="M10 4V32" stroke="#FBF7EC" stroke-width="1" opacity=".6"/></svg>';
+  l.style.left=Math.random()*100+'vw';
+  l.style.setProperty('--dx',(Math.random()*160-80)+'px');
+  l.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+  l.style.animationDuration=(6+Math.random()*6)+'s';
+  document.body.appendChild(l);setTimeout(()=>l.remove(),12500);
+}
+let leafTimer=null;
+function leaves(){if(leafTimer)return;leaf();leafTimer=setInterval(()=>{if(!document.hidden)leaf()},450)}
+
+// music
+let audio=null,ctx=null,playing=false,timer=null;
+function softTune(){
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+  const notes=[261.6,329.6,392,523.3,392,329.6,293.7,349.2,440,587.3,440,349.2];let i=0;
+  timer=setInterval(()=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];
+    g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.12,ctx.currentTime+.2);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.6);
+    o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.7);
+  },700);
+}
+function playMusic(){
+  try{
+    if(MUSIC_SRC){audio=audio||Object.assign(new Audio(MUSIC_SRC),{loop:true,volume:.6});audio.play().catch(()=>{playing=false;btn.style.opacity=.5})}
+    else softTune();
+    playing=true;
+  }catch(e){}
+  btn.textContent='♪';btn.style.opacity=1;
+}
+function stopMusic(){
+  if(audio)audio.pause();clearInterval(timer);playing=false;btn.style.opacity=.5;
+}
+const btn=document.getElementById('music');
+btn.onclick=()=>playing?stopMusic():playMusic();
+
+// envelope
+const env=document.getElementById('env');let opened=false;
+env.onclick=()=>{
+  if(opened)return;opened=true;env.classList.add('open');leaves();
+  setTimeout(()=>{
+    document.getElementById('p1').classList.add('hide');
+    const p2=document.getElementById('p2');p2.classList.add('show');
+    btn.style.display='block';window.scrollTo(0,0);
+    bgEl.classList.add('show');
+    observe();playMusic();
+  },1700);
+};
+</script>
+</body>
+</html>
